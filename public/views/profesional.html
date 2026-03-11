@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesional - Agenda Clínica</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+
+<body>
+    <header>
+        <h1>Sistema de Agenda de Atención</h1>
+        <div>
+            <span id="user-info" style="margin-right: 1rem;"></span>
+            <button id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <nav id="menu-principal" style="display:none;">
+        <a href="agenda.html" class="tab">Agenda</a>
+        <a href="pacientes.html" class="tab">Pacientes</a>
+        <a href="crear_cita.html" class="tab">Crear Cita</a>
+        <a href="profesional.html" class="tab activo">Profesional</a>
+    </nav>
+    <main>
+        <section id="panel-profesionales" class="panel activo">
+            <div class="cabecera-seccion">
+                <h2>Gestión de Profesionales</h2>
+                <button id="btn-nuevo-profesional" class="btn-principal" style="width: auto;">+ Nuevo
+                    Profesional</button>
+            </div>
+            <div class="form-grupo" style="max-width: 400px;">
+                <input type="text" id="buscar-profesional" placeholder="Buscar por RUT (Ej: 12.345.678-9)"
+                    maxlength="12">
+            </div>
+            <table id="tabla-profecional">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Rut</th>
+                        <th>Correo</th>
+                        <th>Profesion</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="body-profesionales"></tbody>
+            </table>
+        </section>
+        <section id="panel-form-profesional" class="panel" style="display:none;">
+            <div class="cabecera-seccion">
+                <h2>Registrar Nuevo Profesional</h2>
+                <button id="btn-volver-lista" class="btn-principal" style="width: auto; background:#7f8c8d;">Volver a
+                    Lista</button>
+            </div>
+            <form id="form-profesional" style="max-width: 600px;">
+                <div class="form-grupo">
+                    <label>Nombre</label>
+                    <input type="text" id="nombreProfesional" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Apellido</label>
+                    <input type="text" id="apellidoProfesional" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Rut</label>
+                    <input type="text" id="rutProfesional" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Correo</label>
+                    <input type="text" id="correoProfesional" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Profesional</label>
+                    <select id="profesionProfesional">
+                        <option value="doctor">Doctor/a</option>
+                        <option value="psicologo">Psicologo/a</option>
+                        <option value="trabajador-social">Trabajador/a Social</option>
+                        <option value="enfermera">Enfermero/a</option>
+                    </select>
+                </div>
+                <div class="form-grupo" id="grupo-rol" style="display:none;">
+                    <label>Rol en el Sistema</label>
+                    <select id="rolProfesional" required>
+                        <option value="trabajador">Trabajador</option>
+                        <option value="admin">Administrador</option>
+                        <option value="superadmin" style="display:none;" id="opt-superadmin">Super Administrador
+                        </option>
+                    </select>
+                </div>
+                <div class="form-grupo">
+                    <label>Contraseña</label>
+                    <input type="password" id="claveProfesional" required>
+                </div>
+                <button type="submit" class="btn-principal">Guardar</button>
+            </form>
+        </section>
+    </main>
+</body>
+<script type="module" src="../js/app/profesional.js"></script>
+
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda - Agenda Clínica</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Agenda de Atención</h1>
+        <div>
+            <span id="user-info" style="margin-right: 1rem;"></span>
+            <button id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <nav id="menu-principal" style="display:none;">
+        <a href="agenda.html" class="tab activo">Agenda</a>
+        <a href="pacientes.html" class="tab">Pacientes</a>
+        <a href="crear_cita.html" class="tab">Crear Cita</a>
+        <a href="profesional.html" class="tab">Profesional</a>
+    </nav>
+
+    <main>
+        <section id="panel-agenda" class="panel activo">
+            <div class="cabecera-seccion" style="justify-content: center; border-bottom: none; margin-bottom: 0;">
+                <h2>Agenda de Citas</h2>
+            </div>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                <button id="btn-semana-ant" class="btn-outline">&lt; Ant</button>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-weight:bold; color: var(--color-primario);">Semana del:</span>
+                    <input type="date" id="filtro-semana"
+                        style="padding: 0.3rem; border-radius: 4px; border: 1px solid #ccc;">
+                </div>
+                <button id="btn-semana-sig" class="btn-outline">Sig &gt;</button>
+            </div>
+
+            <div class="agenda-layout">
+                <!-- Grilla -->
+                <div class="calendario-container">
+                    <div class="grilla-dias">
+                        <div class="celda-cabecera">Hora</div>
+                        <div class="celda-cabecera" id="cabecera-lunes">Lunes</div>
+                        <div class="celda-cabecera" id="cabecera-martes">Martes</div>
+                        <div class="celda-cabecera" id="cabecera-miercoles">Miércoles</div>
+                        <div class="celda-cabecera" id="cabecera-jueves">Jueves</div>
+                        <div class="celda-cabecera" id="cabecera-viernes">Viernes</div>
+                    </div>
+                    <div id="contenedor-grilla-horas" class="grilla-horas">
+                        <!-- Renderizado dinámico desde js -->
+                    </div>
+                </div>
+
+                <!-- Leyenda -->
+                <div class="leyenda-container">
+                    <h3 style="margin-bottom: 1rem;">Profesionales</h3>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-doctora);"></div>Doctora
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-psico1);"></div>Psicólogo 1
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-psico2);"></div>Psicólogo 2
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-ts1);"></div>Trabajador Social 1
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-ts2);"></div>Trabajador Social 2
+                    </div>
+                    <div class="leyenda-item">
+                        <div class="color-box" style="background-color: var(--color-tens);"></div>TENS / Enfermera
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--color-borde);">
+                        <h4 style="margin-bottom:0.5rem">Boxes Disponibles:</h4>
+                        <ul style="list-style: none; font-size: 0.9rem;">
+                            <li>🏥 Box 1 <b>(Accesible / Talleres)</b></li>
+                            <li>🏥 Box 2</li>
+                            <li>🏥 Box 3</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Modal para Detalles/Edición de Cita -->
+        <div id="modal-cita" class="modal-overlay">
+            <div class="modal-contenedor">
+                <div class="modal-header">
+                    <h3>Detalles de la Cita</h3>
+                    <button class="btn-cerrar" id="btn-cerrar-modal">&times;</button>
+                </div>
+                <div id="modal-error" class="alerta"></div>
+
+                <form id="form-editar-cita">
+                    <input type="hidden" id="modal-cita-id">
+                    <input type="hidden" id="modal-cita-profesional">
+                    <input type="hidden" id="modal-paciente-id">
+                    <input type="hidden" id="modal-cita-actividad">
+                    <input type="hidden" id="modal-cita-box">
+
+                    <div class="form-grupo" style="margin-bottom: 0.5rem">
+                        <label>Paciente:</label>
+                        <p id="modal-paciente-nombre" style="font-weight:bold"></p>
+                    </div>
+
+                    <div class="form-grupo" style="margin-bottom: 0.5rem">
+                        <label>Profesional / Actividad:</label>
+                        <p id="modal-prof-act" style="color:#7f8c8d"></p>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Fecha</label>
+                        <input type="date" id="modal-dia" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Hora</label>
+                        <select id="modal-hora" required>
+                            <option value="08:00">08:00 - 09:00</option>
+                            <option value="09:00">09:00 - 10:00</option>
+                            <option value="10:00">10:00 - 11:00</option>
+                            <option value="11:00">11:00 - 12:00</option>
+                            <option value="12:00">12:00 - 13:00</option>
+                            <option value="14:00">14:00 - 15:00</option>
+                            <option value="15:00">15:00 - 16:00</option>
+                            <option value="16:00">16:00 - 17:00</option>
+                        </select>
+                    </div>
+
+                    <div class="acciones-modal">
+                        <button type="submit" class="btn-principal">Guardar Cambios</button>
+                        <button type="button" class="btn-principal btn-peligro" id="btn-cancelar-cita">Cancelar Cita
+                            (Eliminar)</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../js/app/agenda.js"></script>
+</body>
+
+</html>

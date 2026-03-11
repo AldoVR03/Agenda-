@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - Agenda Clínica</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Agenda de Atención</h1>
+        <div>
+            <span id="user-info" style="margin-right: 1rem;"></span>
+            <button id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <nav id="menu-principal" style="display:none;">
+        <a href="agenda.html" class="tab">Agenda</a>
+        <a href="pacientes.html" class="tab activo">Pacientes</a>
+        <a href="crear_cita.html" class="tab">Crear Cita</a>
+        <a href="profesional.html" class="tab">Profesional</a>
+    </nav>
+
+    <main>
+        <!-- Módulo Pacientes -->
+        <section id="panel-pacientes" class="panel activo">
+            <div class="cabecera-seccion">
+                <h2>Gestión de Pacientes</h2>
+                <button id="btn-nuevo-paciente" class="btn-principal" style="width: auto;">+ Nuevo Paciente</button>
+            </div>
+
+            <!-- Buscador -->
+            <div class="form-grupo" style="max-width: 400px;">
+                <input type="text" id="buscar-paciente" placeholder="Buscar por RUT (Ej: 12.345.678-9)" maxlength="12">
+            </div>
+
+            <!-- Lista de Pacientes -->
+            <table id="tabla-pacientes">
+                <thead>
+                    <tr>
+                        <th>RUT</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Teléfono</th>
+                        <th>Discapacidad</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody id="body-pacientes">
+                    <!-- Dinámico -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Módulo Formulario de Paciente (Oculto inicialmente) -->
+        <section id="panel-form-paciente" class="panel" style="display:none;">
+            <div class="cabecera-seccion">
+                <h2>Registrar Nuevo Paciente</h2>
+                <button id="btn-volver-lista" class="btn-principal" style="width: auto; background:#7f8c8d;">Volver a
+                    Lista</button>
+            </div>
+            <div id="paciente-error" class="alerta"></div>
+            <form id="form-paciente" style="max-width: 600px;">
+                <div class="form-grupo">
+                    <label>RUT</label>
+                    <input type="text" id="pac-rut" required placeholder="12345678-9" maxlength="12">
+                </div>
+                <div class="form-grupo">
+                    <label>Nombre</label>
+                    <input type="text" id="pac-nombre" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Apellido</label>
+                    <input type="text" id="pac-apellido" required>
+                </div>
+                <div class="form-grupo">
+                    <label>Teléfono</label>
+                    <input type="tel" id="pac-telefono" required placeholder="+56912345678" maxlength="12">
+                </div>
+                <div class="form-grupo checkbox-inline">
+                    <input type="checkbox" id="pac-discapacidad">
+                    <label for="pac-discapacidad">Es persona con discapacidad (Requiere Box Accesible)</label>
+                </div>
+                <div class="form-grupo">
+                    <label>Observaciones</label>
+                    <textarea id="pac-obs" placeholder="Notas médicas o de atención..."></textarea>
+                </div>
+                <button type="submit" class="btn-principal">Guardar Paciente</button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="../js/app/pacientes.js"></script>
+</body>
+
+</html>

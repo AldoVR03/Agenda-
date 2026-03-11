@@ -1,0 +1,440 @@
+/* variables de colores y temas */
+:root {
+    --color-primario: #0B5345;
+    --color-secundario: #117A65;
+    --color-fondo: #F4F6F6;
+    --color-texto: #2C3E50;
+    --color-borde: #D5D8DC;
+
+    /* Colores Profesionales */
+    --color-doctora: #3498DB;
+    /* Azul */
+    --color-psico1: #E74C3C;
+    /* Rojo */
+    --color-psico2: #9B59B6;
+    /* Morado */
+    --color-ts1: #2ECC71;
+    /* Verde */
+    --color-ts2: #E67E22;
+    /* Naranja */
+    --color-tens: #F1C40F;
+    /* Amarillo */
+
+    /* Colores de estado */
+    --color-colacion: #95A5A6;
+    --color-error: #C0392B;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Header */
+header {
+    background-color: var(--color-primario);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+#btn-logout {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navegación */
+nav {
+    background-color: white;
+    border-bottom: 2px solid var(--color-borde);
+    display: flex;
+    padding: 0 2rem;
+}
+
+.tab {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+    color: #7f8c8d;
+    transition: all 0.3s;
+}
+
+.tab:hover {
+    color: var(--color-primario);
+}
+
+.tab.activo {
+    color: var(--color-primario);
+    border-bottom-color: var(--color-primario);
+}
+
+/* Contenedor principal */
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Secciones (Paneles) */
+.panel {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        margin-top: 10px;
+    }
+
+    to {
+        opacity: 1;
+        margin-top: 0;
+    }
+}
+
+/* Login */
+#panel-login {
+    max-width: 400px;
+    margin: 4rem auto;
+}
+
+.form-grupo {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grupo.checkbox-inline {
+    flex-direction: row;
+    align-items: center;
+}
+
+.form-grupo.checkbox-inline label {
+    margin-bottom: 0;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.form-grupo.checkbox-inline input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.form-grupo label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    padding: 0.8rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-grupo textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn-principal {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-principal:hover {
+    background-color: var(--color-primario);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-secundario);
+    color: var(--color-secundario);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: var(--color-secundario);
+    color: white;
+}
+
+/* Tabla de Pacientes */
+.cabecera-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+table th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+}
+
+
+
+/* Grilla del Calendario */
+.agenda-layout {
+    display: flex;
+    gap: 2rem;
+}
+
+.calendario-container {
+    flex: 3;
+}
+
+.leyenda-container {
+    flex: 1;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    height: fit-content;
+}
+
+.grilla-dias {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    background-color: var(--color-secundario);
+    color: white;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+.celda-cabecera {
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.celda-cabecera:last-child {
+    border-right: none;
+}
+
+.grilla-horas {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    background: white;
+    border: 1px solid var(--color-borde);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.celda-hora {
+    padding: 1rem 0;
+    text-align: center;
+    font-weight: bold;
+    color: #7f8c8d;
+    border-right: 1px solid var(--color-borde);
+    border-bottom: 1px solid var(--color-borde);
+    background-color: #fdfdfd;
+}
+
+.celda-dia {
+    border-right: 1px solid var(--color-borde);
+    border-bottom: 1px solid var(--color-borde);
+    min-height: 100px;
+    padding: 0.5rem;
+    position: relative;
+}
+
+/* Fila Colación */
+.fila-colacion .celda-dia {
+    background-color: #eeeeee;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.03) 10px, rgba(0, 0, 0, 0.03) 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-weight: 500;
+}
+
+/* Citas en la Agenda */
+.cita-bloque {
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.cita-bloque strong {
+    margin-bottom: 0.2rem;
+}
+
+.cita-detalles {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* Leyenda de Profesionales */
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+/* Utilidades de Alerta */
+.alerta {
+    padding: 1rem;
+    background-color: #fde8e8;
+    color: var(--color-error);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    display: none;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-contenedor {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s;
+}
+
+.modal-overlay.activo .modal-contenedor {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 0.5rem;
+}
+
+.modal-header h3 {
+    margin: 0;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.acciones-modal {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-peligro {
+    background-color: var(--color-error);
+}
+
+.btn-peligro:hover {
+    background-color: #A93226;
+}
+
+/* Pointer para citas */
+.cita-bloque {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cita-bloque:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
