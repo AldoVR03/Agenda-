@@ -1,5 +1,5 @@
 import { initShared } from "./shared.js";
-import { escucharCitasRealtime, actualizarCita, eliminarCita, obtenerCitasPorDiaHora } from "../firebase/db.js";
+import { escucharCitasRealtime, actualizarCita, eliminarCita, obtenerCitasPorDiaHora, obtenerProfesional } from "../firebase/db.js";
 
 // Inicializar control de sesión y Navbar
 initShared();
@@ -14,25 +14,13 @@ const btnCancelarCita = document.getElementById("btn-cancelar-cita");
 const modalError = document.getElementById("modal-error");
 
 const HORAS_ATENCION = ["08:00", "09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00"];
-const COLORES_PROF = {
-    "doctora": "var(--color-doctora)",
-    "psicologo1": "var(--color-psico1)",
-    "psicologo2": "var(--color-psico2)",
-    "ts1": "var(--color-ts1)",
-    "ts2": "var(--color-ts2)",
-    "tens": "var(--color-tens)"
-};
-const NOMBRES_PROF = {
-    "doctora": "Doctora",
-    "psicologo1": "Psicólogo 1",
-    "psicologo2": "Psicólogo 2",
-    "ts1": "Trabajador Social 1",
-    "ts2": "Trabajador Social 2",
-    "tens": "TENS / Enfermera"
-};
+
+// contenedor de la leyenda de profesionales
+const bodyProfesionales = document.getElementById("list-profesionales");
 
 let semanaActualFechas = [];
 let todasLasCitas = [];
+let listaProfesionales = [];
 
 function obtenerFechasSemana(fechaReferencia) {
     const fechas = [];
@@ -141,16 +129,23 @@ function renderizarBaseGrilla() {
 function abrirModal(cita) {
     modalError.style.display = "none";
 
-    // Poblar campos ocultos
+    const profesional = listaProfesionales.find(p => p.id === cita.profesionalId);
+
+    const nombreProfesional = profesional
+        ? `${profesional.nombre} ${profesional.apellido}`
+        : "Profesional";
+
     document.getElementById("modal-cita-id").value = cita.id;
     document.getElementById("modal-paciente-id").value = cita.pacienteId;
     document.getElementById("modal-cita-profesional").value = cita.profesionalId;
     document.getElementById("modal-cita-actividad").value = cita.actividad;
     document.getElementById("modal-cita-box").value = cita.box;
 
-    // Poblar campos visuales e inputs
     document.getElementById("modal-paciente-nombre").textContent = cita.pacienteNombre;
-    document.getElementById("modal-prof-act").textContent = `${NOMBRES_PROF[cita.profesionalId]} | ${cita.actividad} | ${cita.box}`;
+
+    document.getElementById("modal-prof-act").textContent =
+        `${nombreProfesional} | ${cita.actividad} | ${cita.box}`;
+
     document.getElementById("modal-dia").value = cita.dia;
     document.getElementById("modal-hora").value = cita.hora;
 
@@ -159,6 +154,7 @@ function abrirModal(cita) {
 
 function inicializarAgenda() {
     inicializarSelectorSemana();
+    cargarProfesional();
     renderizarBaseGrilla();
 
     escucharCitasRealtime((citas) => {
@@ -183,15 +179,23 @@ function renderizarCitas() {
         if (celda) {
             let divCita = document.createElement("div");
             divCita.className = "cita-bloque";
-            divCita.style.backgroundColor = COLORES_PROF[cita.profesionalId] || "#000";
+            const profesional = listaProfesionales.find(p => p.id === cita.profesionalId);
+            const nombreProfesional = profesional
+                ? `${profesional.nombre} ${profesional.apellido}`
+                : "Profesional";
+            if (profesional) {
+                divCita.style.backgroundColor = profesional.color;
+            } else {
+                divCita.style.backgroundColor = "#95a5a6";
+            }
 
             divCita.innerHTML = `
-          <strong>${cita.pacienteNombre}</strong>
-          <span class="cita-detalles">
-            ${NOMBRES_PROF[cita.profesionalId]}<br>
-            ${cita.actividad} | ${cita.box}
-          </span>
-        `;
+                <strong>${cita.pacienteNombre}</strong>
+                <span class="cita-detalles">
+                ${nombreProfesional}<br>
+                ${cita.actividad} | ${cita.box}
+                </span>
+            `;
 
             divCita.addEventListener("click", () => abrirModal(cita));
 
@@ -257,5 +261,39 @@ btnCancelarCita.addEventListener("click", async () => {
         }
     }
 });
+
+// cargar profesionales desde firebase
+async function cargarProfesional() {
+    try {
+        listaProfesionales = await obtenerProfesional();
+        renderizarProfesional();
+    } catch (error) {
+        console.error("Error cargando profesionales:", error);
+    }
+}
+
+function renderizarProfesional() {
+
+    bodyProfesionales.innerHTML = "";
+
+    listaProfesionales.forEach(p => {
+
+        const div = document.createElement("div");
+        div.className = "leyenda-item";
+
+        const colorBox = document.createElement("div");
+        colorBox.className = "color-box";
+
+        // usa los colores que ya tienes definidos en tu sistema
+        colorBox.style.backgroundColor = p.color;
+
+        div.appendChild(colorBox);
+        div.append(" " + p.nombre);
+
+        bodyProfesionales.appendChild(div);
+
+    });
+
+}
 
 document.addEventListener("DOMContentLoaded", inicializarAgenda);

@@ -1,5 +1,5 @@
 import { initShared } from "./shared.js";
-import { guardarPaciente, obtenerPacientes } from "../firebase/db.js";
+import { guardarPaciente, obtenerPacientes, eliminarPaciente, validarRUT } from "../firebase/db.js";
 
 initShared();
 
@@ -73,7 +73,13 @@ btnVolver.addEventListener("click", () => {
 formPaciente.addEventListener("submit", async (e) => {
     e.preventDefault();
     pacienteError.style.display = "none";
+    const rutValue = document.getElementById("pac-rut").value;
 
+    if (!validarRUT(rutValue)) {
+        pacienteError.textContent = "RUT inválido. Verifique e intente nuevamente.";
+        pacienteError.style.display = "block";
+        return;
+    }
     const nuevoPaciente = {
         rut: document.getElementById("pac-rut").value,
         nombre: document.getElementById("pac-nombre").value,
@@ -96,7 +102,7 @@ formPaciente.addEventListener("submit", async (e) => {
     }
 });
 
-async function cargarDatos() {
+async function cargarPaciente() {
     listaPacientes = await obtenerPacientes();
     renderizarTabla(listaPacientes);
 }
@@ -113,8 +119,27 @@ function renderizarTabla(pacientes) {
       <td>${p.telefono}</td>
       <td>${spanDesc}</td>
       <td>${p.observaciones || "-"}</td>
+      <td> 
+        <button class="btn-eliminar btn-outline" data-id="${p.id}" style="padding: 0.2rem 0.5rem; font-size: 0.8rem; background-color:#e74c3c; color:white; border:none;">
+          Eliminar
+        </button>
+      </td>
     `;
         bodyPacientes.appendChild(tr);
+    });
+    document.querySelectorAll('.btn-eliminar').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            if (confirm('¿Estás seguro de eliminar a este paciente?')) {
+                const id = e.target.getAttribute('data-id');
+                try {
+                    await eliminarPaciente(id);
+                    alert("Paciente eliminado correctamente.");
+                    cargarPaciente();
+                } catch (error) {
+                    alert('Error al eliminar: ' + error.message);
+                }
+            }
+        });
     });
 }
 
@@ -122,7 +147,7 @@ buscarPaciente.addEventListener("input", (e) => {
     // Formatear la entrada en tiempo real usando la función existente
     const valorFormateado = formatearRUT(e.target.value);
     e.target.value = valorFormateado;
-    
+
     // Filtrar solo por RUT
     const texto = valorFormateado.toLowerCase();
     const filtrados = listaPacientes.filter(p =>
@@ -131,4 +156,4 @@ buscarPaciente.addEventListener("input", (e) => {
     renderizarTabla(filtrados);
 });
 
-document.addEventListener("DOMContentLoaded", cargarDatos);
+document.addEventListener("DOMContentLoaded", cargarPaciente);

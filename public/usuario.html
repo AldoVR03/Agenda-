@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de Hora</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+    <main style="max-width:500px;margin:auto">
+        <h2>Solicitar Hora de Atención</h2>
+        <form id="form-solicitud">
+            <div class="form-grupo">
+                <label>RUT</label>
+                <input type="text" id="rut" placeholder="12.345.678-9" required>
+            </div>
+            <div class="form-grupo checkbox-inline"
+                style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <input type="checkbox" id="discapacidad">
+                <label for="discapacidad" style="margin: 0;">Soy persona con discapacidad (Requiere Box
+                    Accesible)</label>
+            </div>
+            <div class="form-grupo">
+                <label>Profesional</label>
+                <select id="profesional" required>
+                    <option value="" selected disabled>Cargando profesionales...</option>
+                </select>
+            </div>
+            <div class="form-grupo">
+                <label>Fecha</label>
+                <input type="date" id="fecha" required>
+            </div>
+            <div class="form-grupo">
+                <label>Hora disponible</label>
+                <select id="hora" required>
+                    <option value="">Seleccione una fecha primero</option>
+                </select>
+            </div>
+            <div class="form-grupo" id="grupo-box">
+                <label>Box de Atención</label>
+                <select id="box" required>
+                    <option value="">Seleccione una hora primero</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-principal">
+                Solicitar Hora
+            </button>
+        </form>
+        <div id="mensaje" style="margin-top: 20px; font-weight: bold;"></div>
+    </main>
+</body>
+<script type="module" src="./js/app/usuario.js"></script>
+
+</html>

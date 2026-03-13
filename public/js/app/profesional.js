@@ -19,6 +19,7 @@ const correoProfesional = document.getElementById("correoProfesional")
 const profProfesional = document.getElementById("profesionProfesional")
 const rolProfesional = document.getElementById("rolProfesional")
 const optSuperAdmin = document.getElementById("opt-superadmin")
+const colorProfesional = document.getElementById("colorProfesional")
 const buscarProfesional = document.getElementById("buscar-profesional")
 const passProfesional = document.getElementById("claveProfesional")
 let rolActualDelSupervisor = null; // Para guardar el rol del que está logueado
@@ -42,7 +43,7 @@ rutProfesional.addEventListener("input", (e) => {
 buscarProfesional.addEventListener("input", (e) => {
     const valorFormateado = formatearRUT(e.target.value);
     e.target.value = valorFormateado;
-    
+
     const texto = valorFormateado.toLowerCase();
     const filtrados = listaProfesionales.filter(p =>
         p.rut.toLowerCase().includes(texto)
@@ -62,17 +63,17 @@ onAuthStateChanged(auth, async (user) => {
         const userData = await obtenerUsuario(user.uid);
         if (userData) {
             rolActualDelSupervisor = userData.rol;
-            
+
             // Si el que inició sesión es admin, el único que puede elegir es trabajador.
             // Ocultamos la opción Admin para él.
             if (rolActualDelSupervisor === 'admin') {
                 const opcionAdmin = Array.from(rolProfesional.options).find(opt => opt.value === 'admin');
                 if (opcionAdmin) opcionAdmin.style.display = 'none';
-                
+
                 // Forzamos "trabajador" si intenta hackear el DOM
-                rolProfesional.value = 'trabajador'; 
+                rolProfesional.value = 'trabajador';
             }
-            
+
             // Si es superadmin tiene ambas, e incluso podemos mostrar la opción superadmin si quisiéramos
             if (rolActualDelSupervisor === 'superadmin') {
                 optSuperAdmin.style.display = 'block';
@@ -100,7 +101,8 @@ formProfecional.addEventListener("submit", async (e) => {
         rut: rutProfesional.value,
         correo: correoProfesional.value,
         profesion: profProfesional.value,
-        rol: rolProfesional.value
+        rol: rolProfesional.value,
+        color: colorProfesional.value
     };
 
     // Validación de seguridad extra: un admin no puede crear otro admin
@@ -112,10 +114,10 @@ formProfecional.addEventListener("submit", async (e) => {
         // Create user in Firebase Auth
         const user = await crearUsuarioAuth(correoProfesional.value, passProfesional.value);
         nuevoProfesionarl.uid = user.uid;
-        
+
         // Save to Firestore using the new Auth UID
         await guardarProfesional(nuevoProfesionarl, user.uid);
-        
+
         formProfecional.reset();
         panelForm.style.display = "none";
         panleLista.style.display = "block";
@@ -158,7 +160,7 @@ function renderizarTabla(profesionales) {
                 const id = e.target.getAttribute('data-id');
                 try {
                     await eliminarProfesional(id);
-                    alert("Profesional eliminado de la base de datos.");
+                    alert("Profesional eliminado correctamente.");
                     cargarProfesional();
                 } catch (error) {
                     alert('Error al eliminar: ' + error.message);

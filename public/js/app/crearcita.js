@@ -1,5 +1,5 @@
 import { initShared } from "./shared.js";
-import { guardarCita, obtenerPacientes, obtenerCitasPorDiaHora, obtenerCitasPorFiltro } from "../firebase/db.js";
+import { guardarCita, obtenerPacientes, obtenerCitasPorDiaHora, obtenerCitasPorFiltro, obtenerProfesional } from "../firebase/db.js";
 
 initShared();
 
@@ -14,8 +14,9 @@ const optBox2 = document.getElementById("opt-box2");
 const optBox3 = document.getElementById("opt-box3");
 
 let listaPacientes = [];
+let listaProfesionales = [];
 
-async function cargarPacientesDropdown() {
+async function cargarPacientesMenuDesplegable() {
     listaPacientes = await obtenerPacientes();
     selectPaciente.innerHTML = '<option value="">Seleccione un paciente...</option>';
 
@@ -145,4 +146,29 @@ formCita.addEventListener("submit", async (e) => {
     }
 });
 
-document.addEventListener("DOMContentLoaded", cargarPacientesDropdown);
+async function cargarProfesionalesMenuDesplegable() {
+
+    const selectProfesional = document.getElementById("cita-profesional");
+
+    listaProfesionales = await obtenerProfesional();
+
+    selectProfesional.innerHTML = '<option value="">Seleccione un profesional...</option>';
+
+    listaProfesionales.forEach((p) => {
+
+        const option = document.createElement("option");
+
+        option.value = p.id;
+
+        option.textContent = `${p.nombre} ${p.apellido} (${p.profesion})`;
+
+        selectProfesional.appendChild(option);
+
+    });
+
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    cargarPacientesMenuDesplegable();
+    cargarProfesionalesMenuDesplegable();
+});

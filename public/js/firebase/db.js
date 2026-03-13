@@ -22,8 +22,19 @@ export async function obtenerPacientes() {
     return lista;
 }
 
+export async function eliminarPaciente(id) {
+    const pacienteRef = doc(db, "pacientes", id);
+    return await deleteDoc(pacienteRef);
+}
+
+// En db.js
 export async function guardarCita(cita) {
-    return await addDoc(collection(db, "citas"), cita);
+    try {
+        return await addDoc(collection(db, "citas"), cita);
+    } catch (error) {
+        console.error("Error al guardar la cita:", error);
+        throw error;
+    }
 }
 
 export async function actualizarCita(id, nuevosDatos) {
@@ -114,4 +125,32 @@ export async function eliminarProfesional(id) {
 
 export async function restablecerClaveProfesional(email) {
     return await sendPasswordResetEmail(auth, email);
+}
+
+export async function obtenerPacientePorRut(rut) {
+    const q = query(collection(db, "pacientes"), where("rut", "==", rut));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return null;
+    const doc = snapshot.docs[0];
+    return { id: doc.id, ...doc.data() };
+}
+
+export async function obtenerCitasPorDiaProfesional(fecha, profesionalId) {
+    const q = query(collection(db, "citas"), where("dia", "==", fecha), where("profesionalId", "==", profesionalId));
+    const snapshot = await getDocs(q);
+    let lista = [];
+    snapshot.forEach(doc => {
+        lista.push({ id: doc.id, ...doc.data() });
+    });
+    return lista;
+}
+
+export async function guardarSolicitudExterna(solicitud) {
+    try {
+        const docRef = await addDoc(collection(db, "solicitudes_externas"), solicitud);
+        return docRef.id;
+    } catch (error) {
+        console.error("Error al guardar solicitud externa:", error);
+        throw error;
+    }
 }
